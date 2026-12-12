@@ -17,5 +17,5 @@ npm run dev
 
 1. Firebase コンソールでプロジェクトを作成し、Firestore Database を作成
 2. Firestore の「ルール」に `firestore.rules` の内容を貼って公開
-3. プロジェクト設定 → ウェブアプリを追加 → 表示される設定値を、Vercel の Environment Variables に
-   `.env.example` の名前で登録して再デプロイ（ローカルなら `.env` に記入）
+3. プロジェクト設定 → ウェブアプリを追加 → 表示される設定値を、GitHub リポジトリの Settings → Secrets and variables → Actions → Variables に
+   `.env.example` の名前で登録し、Actions タブから再デプロイ（ローカルなら `.env` に記入）

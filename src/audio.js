@@ -154,8 +154,8 @@ export function setMediaSession({ title, artist, playing }, handlers) {
       artist,
       album: '毎日三分全体学習',
       artwork: [
-        { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-        { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+        { src: import.meta.env.BASE_URL + 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+        { src: import.meta.env.BASE_URL + 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
       ],
     });
     navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';

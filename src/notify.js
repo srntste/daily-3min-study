@@ -16,7 +16,7 @@ export async function notify(title, body, { silent = false } = {}) {
   if (notifyPermission() !== 'granted') return;
   try {
     const reg = await navigator.serviceWorker.getRegistration();
-    const opts = { body, tag: 'd3m', renotify: true, silent, icon: '/icons/icon-192.png', badge: '/icons/icon-192.png' };
+    const opts = { body, tag: 'd3m', renotify: true, silent, icon: import.meta.env.BASE_URL + 'icons/icon-192.png', badge: import.meta.env.BASE_URL + 'icons/icon-192.png' };
     if (reg) await reg.showNotification(title, opts);
     else new Notification(title, opts);
   } catch { /* noop */ }

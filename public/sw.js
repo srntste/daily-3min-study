@@ -1,8 +1,8 @@
 // 毎日三分全体学習 Service Worker
 // - オフラインでも起動できるようにアプリ本体をキャッシュ
 // - 通知タップでアプリに戻る
-const CACHE = 'd3m-v1';
-const CORE = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/apple-touch-icon.png'];
+const CACHE = 'd3m-v2';
+const CORE = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -30,10 +30,10 @@ self.addEventListener('fetch', (e) => {
       fetch(req)
         .then((res) => {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('/', copy));
+          caches.open(CACHE).then((c) => c.put('./', copy));
           return res;
         })
-        .catch(() => caches.match('/')),
+        .catch(() => caches.match('./')),
     );
     return;
   }
@@ -59,7 +59,7 @@ self.addEventListener('notificationclick', (e) => {
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
       for (const c of list) if ('focus' in c) return c.focus();
-      return self.clients.openWindow('/');
+      return self.clients.openWindow('./');
     }),
   );
 });

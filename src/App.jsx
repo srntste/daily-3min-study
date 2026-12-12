@@ -625,7 +625,7 @@ function SettingsView({ data, updateData, perm, onPerm, code, syncStatus, connec
             <div className="code">{formatCode(code)}</div>
             <div className="row-btns">
               <button className="btn sm" onClick={() => copy(code)}>{copied ? 'コピーしました' : 'コードをコピー'}</button>
-              <button className="btn sm" onClick={() => copy(`${location.origin}/?sync=${code}`)}>共有リンクをコピー</button>
+              <button className="btn sm" onClick={() => copy(`${location.origin}${import.meta.env.BASE_URL}?sync=${code}`)}>共有リンクをコピー</button>
             </div>
             <button className="btn ghost sm danger" onClick={() => confirm('この端末の共有を解除しますか？（データは残ります）') && disconnect()}>
               この端末の共有を解除

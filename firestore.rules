@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud_firestore {
+  match /databases/{database}/documents {
+    // 共有コード（16文字以上のランダム文字列）を知っている端末だけが読み書きできる
+    match /sync/{code} {
+      allow get, create, update: if code.size() >= 16;
+      allow list, delete: if false;
+    }
+  }
+}

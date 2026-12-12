@@ -1,0 +1,22 @@
+{
+  "name": "daily-3min-study",
+  "version": "1.0.0",
+  "description": "毎日三分全体学習 - 教科を順番にざっと復習する学習タイマー",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "icons": "node scripts/gen-icons.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "firebase": "^13.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.2"
+  },
+  "private": true
+}
